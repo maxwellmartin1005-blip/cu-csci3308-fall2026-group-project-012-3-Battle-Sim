@@ -52,3 +52,14 @@ Obseravtoin and chagnce:
 
 Weight of 50 for blind, 50 for glow up, 25 for restraning order, 5 for divine judment. For every increas of 10 to its alteratoin stat t he wiehgt of restraining order goes up by 5(So after using glow up the wiehgt increases by 25), the max weight for restraing order is 75. Once the bots health is  half or lower(250 or lower) the wiehgt of Divine Judgment will be increased to 80.
 
+## Abyssal Trickster
+
+Observation: Get Dirty, Got Your Nose, Manipluate(the bot will know Manipluate has gone off if the opponets permence is 90 less than its ornal value or lower ), Shadow Strike, then from there choose any move rnadmomly
+
+Observation and chance:
+
+Weight of 50 for Get Dirty and Got your Nose, 30 for manipulate, 10 for shadow stike.
+
+For every decrese in you oppoents alteration by 10 increse the weight of Manipluate by 5 and shadow stike by 5. 
+
+The max weight for rmanipluate is 65 and the max weeight for shadow stirke is 70.
