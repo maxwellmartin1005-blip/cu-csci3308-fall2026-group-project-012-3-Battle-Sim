@@ -66,7 +66,7 @@ Aggility = 300 + 50 = 350
 
 ## High Defense Class
 
- Name: Golem Earth's protector
+ Name: Golem Earth's Protector
 
 Elemental Type: earth
 
