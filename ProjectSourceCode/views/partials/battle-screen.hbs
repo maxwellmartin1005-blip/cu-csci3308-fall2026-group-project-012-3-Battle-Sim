@@ -42,7 +42,7 @@
         <div class="battle-screen__move-buttons">
             <button type="button">Quick hit</button>
             <button type="button">Heavy hit</button>
-            <button type="button">Guard</button>
+            <button type="button" id="guard-button">Guard</button>
         </div>
     </fieldset>
 </section>
@@ -51,6 +51,7 @@
     const playerMoves = document.getElementById("player-moves");
     const playerHealthBar = document.getElementById("battle-health-a");
     const enemyHealthBar = document.getElementById("battle-health-b");
+    const guardButton = document.getElementById("guard-button");
 
     let playerTurn = true;
     let gameOver = false;
@@ -62,12 +63,14 @@
             return;
         };
 
-        enemyHealthBar.value -= 40;
+        const guarding = event.target === guardButton;
+        if (guardButton) guardButton.disabled = guarding;
+        if (!guarding) enemyHealthBar.value -= 40;
         checkBattleStatus();
         switchTurn();
 
         if (!gameOver) {
-            await enemyGoes();
+            await enemyGoes(guarding);
             checkBattleStatus();
             switchTurn();
         }
@@ -85,9 +88,9 @@
         }
     }
 
-    const enemyGoes = async () => {
+    const enemyGoes = async (guarding) => {
         await new Promise(resolve => setTimeout(resolve, 1000));
-        playerHealthBar.value -= 20;
+        if (!guarding) playerHealthBar.value -= 20;
     }
 
     const checkBattleStatus = () => {
