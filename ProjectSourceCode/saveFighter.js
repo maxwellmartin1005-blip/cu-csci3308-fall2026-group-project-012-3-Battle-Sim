@@ -1,9 +1,6 @@
 const {db} = require('./db');
 const {validateFighter} = require('./validateFighter');
 const {getFighterTemplates, getAllowedMoves} = require('./fighterTemplates');
-const {writeFile, unlink} = require('node:fs/promises');
-const path = require('node:path');
-const {randomUUID} = require('node:crypto');
 const sharp = require('sharp');
 
 function validationError(errors) {
@@ -29,14 +26,9 @@ async function saveFighter(user, input, image) {
   if (errors.length) throw validationError(errors);
 
   const {format} = await sharp(image.buffer).metadata();
-  const extension = format === 'png' ? '.png' : '.jpg';
-  const filename = randomUUID() + extension;
-  const imageFile = path.join(__dirname, 'images', filename);
-  const imageUrl = '/images/' + filename;
-  await writeFile(imageFile, image.buffer, {flag: 'wx'});
+  const imageUrl = `data:image/${format};base64,${image.buffer.toString('base64')}`;
 
-  try {
-    return await db.tx(async transaction => {
+  return db.tx(async transaction => {
       const fighter = await transaction.one(
         `INSERT INTO fighters
           (creator_id, name, element, image, health, attack, defense, alteration, permanence, agility)
@@ -60,15 +52,7 @@ async function saveFighter(user, input, image) {
       }
 
       return fighter;
-    });
-  } catch (error) {
-    try {
-      await unlink(imageFile);
-    } catch (cleanupError) {
-      console.error('Could not remove unused fighter image:', cleanupError.message);
-    }
-    throw error;
-  }
+  });
 }
 
 module.exports = saveFighter;
