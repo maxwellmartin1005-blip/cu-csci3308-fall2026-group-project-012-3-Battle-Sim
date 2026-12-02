@@ -52,6 +52,15 @@
     const playerHealthBar = document.getElementById("battle-health-a");
     const enemyHealthBar = document.getElementById("battle-health-b");
 
+    const updateHealthText = (healthBar) => {
+        const label = document.querySelector(`label[for="${healthBar.id}"] span:last-child`);
+        label.textContent = `${healthBar.value} / ${healthBar.max} HP`;
+        healthBar.textContent = `${healthBar.value} out of ${healthBar.max} health points`;
+    };
+
+    updateHealthText(playerHealthBar);
+    updateHealthText(enemyHealthBar);
+
     let playerTurn = true;
     let gameOver = false;
 
@@ -63,6 +72,7 @@
         };
 
         enemyHealthBar.value -= 40;
+        updateHealthText(enemyHealthBar);
         checkBattleStatus();
         switchTurn();
 
@@ -88,6 +98,7 @@
     const enemyGoes = async () => {
         await new Promise(resolve => setTimeout(resolve, 1000));
         playerHealthBar.value -= 20;
+        updateHealthText(playerHealthBar);
     }
 
     const checkBattleStatus = () => {
