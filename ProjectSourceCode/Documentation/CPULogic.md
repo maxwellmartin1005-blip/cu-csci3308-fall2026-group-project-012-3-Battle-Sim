@@ -2,7 +2,7 @@
 
 ## how does the obseravtoin system work
 
-Each bot(cpu) is not a constely running progam, when its time for the bot to make its move, a fucnton will be called, it will look at ceratin game information and bassed on  that seledct its moves and ends. There is no persent memory in the bots, their stats and the stats of the player serve as this memory.
+Each bot(cpu) is not a constely running progam, when its time for the bot to make its move, a fucnton will be called, it will look at ceratin game information and bassed on  that seledct its moves and ends. There is no persent memory in the bots, their stats serve as this memory.
 
 
 ## The Generic One, Master of None
@@ -12,6 +12,7 @@ All chooses moves entrily randomly.
 ## Speedster the Living Rapid
 Observation bassed: raise speed stat, atack with ripple, repate this till speed stat has reasched a chosen threshold, then swith to using Tsunami
 
+first  50-50 chance to use Focus or Ripple. After foucous has been used once(deteced by the attack stat being 318 or higher) the bot will then have a 50-50 chance to use Soft and Wet or Ripple. Once sfot and wet has been used(deteced by the defence stat being 237 or lower), the bot will have an equal chacne to use any of its moves for teh rest of the battle
 
 
 ## Golem Earth's Protector
